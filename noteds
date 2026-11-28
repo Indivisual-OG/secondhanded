@@ -1,0 +1,17 @@
+./watch_secondhand.py --ntfy mando66s__check --test-notify
+
+./watch_secondhand.py --ntfy mando66s__check
+
+ → leave it running (tmux, systemd, whatever).
+
+mkdir -p ~/secondhand-watcher
+mv home/indiv/Nextcloud/TexteListenetc/Linux_PC/FILES/Scrape/watch_secondhand.py /home/indiv/Nextcloud/TexteListenetc/Linux_PC/FILES/Scrape/README.md /home/indiv/Nextcloud/TexteListenetc/Linux_PC/FILES/Scrape/secondhand-watcher.service ~/secondhand-watcher/
+
+sed -i 's/mandos__check/YOUR-TOPIC/' ~/secondhand-watcher/secondhand-watcher.service
+mkdir -p ~/.config/systemd/user
+cp ~/secondhand-watcher/secondhand-watcher.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now secondhand-watcher
+
+# 4. check it's running (you should see "Watching https://tickets.events.ccc.de/..." )
+journalctl --user -u secondhand-watcher -f

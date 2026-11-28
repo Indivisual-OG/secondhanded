@@ -1,0 +1,14 @@
+# runtime state / logs
+secondhand_state.json
+secondhand_state.json.tmp
+unknown_page.html
+watcher.log
+*.log
+
+# python
+__pycache__/
+*.pyc
+
+# local config with secrets (if you ever make one)
+.env
+*.local.service

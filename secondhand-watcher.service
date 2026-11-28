@@ -1,0 +1,17 @@
+[Unit]
+Description=40C3 secondhand ticket marketplace watcher
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# --- adjust these three lines ---
+WorkingDirectory=%h/secondhand-watcher
+Environment=SH_NTFY=CHANGE-ME-to-your-ntfy-topic
+ExecStart=/usr/bin/python3 %h/secondhand-watcher/watch_secondhand.py
+# ---------------------------------
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target
